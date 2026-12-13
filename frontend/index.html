@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Forensic Log Analysis Agent</title>
+    <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+    <header>
+        <h1>Forensic Log Analysis Agent</h1>
+        <span id="status-badge">Ready</span>
+    </header>
+
+    <main>
+        <section id="input-section">
+            <form id="analyze-form">
+                <label for="thread-id-input">Thread ID (optional)</label>
+                <input
+                    id="thread-id-input"
+                    type="text"
+                    placeholder="e.g. inv-001 (leave empty for auto UUID)"
+                />
+
+                <label for="log-input">Log Entry</label>
+                <textarea
+                    id="log-input"
+                    rows="5"
+                    placeholder="Paste your log data here..."
+                    required
+                ></textarea>
+
+                <div class="actions">
+                    <button id="analyze-btn" type="submit">Analyze Logs</button>
+                    <button id="clear-btn" type="button">Clear</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="review-section" hidden>
+            <h2>Human Review Required</h2>
+            <p id="interrupt-prompt"></p>
+            <form id="resume-form">
+                <label for="guidance-input">Analyst Guidance</label>
+                <textarea
+                    id="guidance-input"
+                    rows="3"
+                    placeholder="Provide confirmation or instructions to resume..."
+                    required
+                ></textarea>
+                <button id="resume-btn" type="submit">Resume Investigation</button>
+            </form>
+        </section>
+
+        <section id="result-section">
+            <h2>Analysis Result</h2>
+            <p><strong>Active Thread:</strong> <span id="active-thread-id">-</span></p>
+            <div id="error-box" hidden></div>
+            <pre id="response-output">No analysis run yet.</pre>
+        </section>
+
+        <section id="history-section">
+            <div class="history-header">
+                <h2>Investigation History</h2>
+                <button id="history-btn" type="button">Load History</button>
+            </div>
+            <div id="history-list"></div>
+        </section>
+    </main>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>
