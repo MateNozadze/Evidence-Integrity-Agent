@@ -14,6 +14,24 @@ class ThreadNotPausedError(Exception):
     pass
 
 
+def _extract_text(content: object) -> str:
+    if isinstance(content, str):
+        return content.strip()
+    if isinstance(content, list):
+        parts: list[str] = []
+        for item in content:
+            if isinstance(item, str):
+                cleaned = item.strip()
+                if cleaned:
+                    parts.append(cleaned)
+            elif isinstance(item, dict) and item.get("type") == "text":
+                cleaned = str(item.get("text", "")).strip()
+                if cleaned:
+                    parts.append(cleaned)
+        return "\n".join(parts)
+    return str(content or "").strip()
+
+
 def _message_role(msg) -> str:
     if isinstance(msg, HumanMessage):
         return "user"
@@ -26,8 +44,10 @@ def _message_role(msg) -> str:
 
 def _latest_ai_text(messages: list) -> str | None:
     for msg in reversed(messages):
-        if isinstance(msg, AIMessage) and msg.content:
-            return str(msg.content)
+        if isinstance(msg, AIMessage):
+            text = _extract_text(msg.content)
+            if text:
+                return text
     return None
 
 
@@ -92,7 +112,7 @@ class InvestigationService:
             raise ThreadNotFoundError(thread_id)
 
         messages = [
-            MessageItem(role=_message_role(m), content=str(m.content))
+            MessageItem(role=_message_role(m), content=_extract_text(m.content))
             for m in snapshot.values.get("messages", [])
         ]
         return HistoryResponse(thread_id=thread_id, messages=messages)
