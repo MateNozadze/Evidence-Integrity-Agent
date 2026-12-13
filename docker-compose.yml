@@ -1,0 +1,11 @@
+services:
+  forensic-agent:
+    build: .
+    container_name: forensic-log-agent
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped

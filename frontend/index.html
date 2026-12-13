@@ -4,9 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Forensic Log Analysis Agent</title>
-    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+    <div class="bg-animation" aria-hidden="true"></div>
     <header>
         <h1>Forensic Log Analysis Agent</h1>
         <span id="status-badge">Ready</span>
@@ -15,13 +16,6 @@
     <main>
         <section id="input-section">
             <form id="analyze-form">
-                <label for="thread-id-input">Thread ID (optional)</label>
-                <input
-                    id="thread-id-input"
-                    type="text"
-                    placeholder="e.g. inv-001 (leave empty for auto UUID)"
-                />
-
                 <label for="log-input">Log Entry</label>
                 <textarea
                     id="log-input"
@@ -68,7 +62,7 @@
         </section>
     </main>
 
-    <script src="/js/api.js"></script>
-    <script src="/js/main.js"></script>
+    <script type="module" src="/js/api.js"></script>
+    <script type="module" src="/js/main.js"></script>
 </body>
 </html>
